@@ -1,0 +1,7 @@
+# geometric cues (MediaPipe needs Python 3.9-3.12)
+mediapipe>=0.10.14
+opencv-python-headless
+numpy
+pandas
+scipy
+matplotlib

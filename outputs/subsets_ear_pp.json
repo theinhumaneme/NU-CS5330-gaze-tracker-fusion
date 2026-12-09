@@ -1,0 +1,124 @@
+{
+  "n_images": 45000,
+  "head_source": "mat",
+  "head_measure": "yaw",
+  "yaw_threshold_deg": 7.824,
+  "yaw_threshold_from": "quantile 0.9",
+  "ear_quantile": 0.1,
+  "ear_per_person": true,
+  "ear_threshold": {
+    "p00": 0.25,
+    "p01": 0.2092,
+    "p02": 0.2304,
+    "p03": 0.2214,
+    "p04": 0.2469,
+    "p05": 0.2496,
+    "p06": 0.2525,
+    "p07": 0.2298,
+    "p08": 0.2208,
+    "p09": 0.1879,
+    "p10": 0.2607,
+    "p11": 0.2805,
+    "p12": 0.2769,
+    "p13": 0.2762,
+    "p14": 0.2655
+  },
+  "counts": {
+    "subset_large_head": 4499,
+    "subset_low_ear": 4501,
+    "subset_mp_fail": 15
+  },
+  "overlap_large_head_and_low_ear": 389,
+  "per_participant": {
+    "p00": {
+      "subset_large_head": 143,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 0,
+      "n": 3000
+    },
+    "p01": {
+      "subset_large_head": 142,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 7,
+      "n": 3000
+    },
+    "p02": {
+      "subset_large_head": 38,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 0,
+      "n": 3000
+    },
+    "p03": {
+      "subset_large_head": 62,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 0,
+      "n": 3000
+    },
+    "p04": {
+      "subset_large_head": 775,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 0,
+      "n": 3000
+    },
+    "p05": {
+      "subset_large_head": 60,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 0,
+      "n": 3000
+    },
+    "p06": {
+      "subset_large_head": 666,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 0,
+      "n": 3000
+    },
+    "p07": {
+      "subset_large_head": 248,
+      "subset_low_ear": 301,
+      "subset_mp_fail": 0,
+      "n": 3000
+    },
+    "p08": {
+      "subset_large_head": 255,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 1,
+      "n": 3000
+    },
+    "p09": {
+      "subset_large_head": 77,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 0,
+      "n": 3000
+    },
+    "p10": {
+      "subset_large_head": 554,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 1,
+      "n": 3000
+    },
+    "p11": {
+      "subset_large_head": 27,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 0,
+      "n": 3000
+    },
+    "p12": {
+      "subset_large_head": 422,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 3,
+      "n": 3000
+    },
+    "p13": {
+      "subset_large_head": 1014,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 3,
+      "n": 3000
+    },
+    "p14": {
+      "subset_large_head": 16,
+      "subset_low_ear": 300,
+      "subset_mp_fail": 0,
+      "n": 3000
+    }
+  }
+}

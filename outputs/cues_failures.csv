@@ -1,0 +1,16 @@
+participant,day,image_id,path,reason
+p01,na,1111,p01/1111.jpg,no_face
+p01,na,1374,p01/1374.jpg,no_face
+p01,na,2002,p01/2002.jpg,no_face
+p01,na,2041,p01/2041.jpg,no_face
+p01,na,2727,p01/2727.jpg,no_face
+p01,na,2883,p01/2883.jpg,no_face
+p01,na,2962,p01/2962.jpg,no_face
+p08,na,2173,p08/2173.jpg,no_face
+p10,na,1182,p10/1182.jpg,no_face
+p12,na,0842,p12/0842.jpg,no_face
+p12,na,1815,p12/1815.jpg,no_face
+p12,na,2490,p12/2490.jpg,no_face
+p13,na,1136,p13/1136.jpg,no_face
+p13,na,1334,p13/1334.jpg,no_face
+p13,na,1698,p13/1698.jpg,no_face

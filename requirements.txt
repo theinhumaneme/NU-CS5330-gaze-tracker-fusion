@@ -2,6 +2,7 @@
 mediapipe>=0.10.14
 opencv-python-headless
 numpy
+h5py
 pandas
 scipy
 matplotlib

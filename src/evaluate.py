@@ -191,6 +191,23 @@ def make_figures(res, pred, feat, pp, sub):
     plt.close(fig)
 
 
+def seed_robustness(feat, res, seeds=(0, 100, 200, 300, 400)):
+    """Re-run the MLP models (M1, M2) with several seeds; cached in seed_robustness.csv."""
+    out = res / "seed_robustness.csv"
+    if out.exists():
+        return pd.read_csv(out)
+    from src.fusion import run_lopo
+    rows = []
+    for kind in ("M1", "M2"):
+        for s in seeds:
+            pp = run_lopo(feat, kind, cfg={"seed": s}).groupby("participant")["err"].mean()
+            rows.append(dict(model=kind, seed=s, mean_err=round(float(pp.mean()), 4)))
+            print(f"  seed check {kind} seed {s}: {pp.mean():.3f} deg", flush=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(out, index=False)
+    return df
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--features", default="outputs/features.parquet")
@@ -222,6 +239,8 @@ def main():
             res / "ablation_cues.csv", index=False)
         ablation(sub, "M2", [f"M2-no_{g}" for g in GATE_SIGNALS], overall).to_csv(
             res / "ablation_gate.csv", index=False)
+        sr = seed_robustness(feat, res)
+        print(sr.groupby("model")["mean_err"].agg(["mean", "std", "min", "max"]).round(3))
     make_figures(res, pred_all, feat, pp, sub)
 
     pd.set_option("display.width", 200)

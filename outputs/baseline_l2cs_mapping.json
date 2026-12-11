@@ -1,0 +1,71 @@
+{
+  "chosen": {
+    "swap": true,
+    "sign_pitch": 1,
+    "sign_yaw": 1,
+    "name": "pitch=+b, yaw=+a",
+    "mean_err_deg": 8.098831173016688
+  },
+  "margin_to_second_deg": 10.088254625849604,
+  "map_sample": 1005,
+  "all_candidates": [
+    {
+      "swap": true,
+      "sign_pitch": 1,
+      "sign_yaw": 1,
+      "name": "pitch=+b, yaw=+a",
+      "mean_err_deg": 8.098831173016688
+    },
+    {
+      "swap": true,
+      "sign_pitch": 1,
+      "sign_yaw": -1,
+      "name": "pitch=+b, yaw=-a",
+      "mean_err_deg": 18.187085798866292
+    },
+    {
+      "swap": false,
+      "sign_pitch": 1,
+      "sign_yaw": 1,
+      "name": "pitch=+a, yaw=+b",
+      "mean_err_deg": 20.081558159230934
+    },
+    {
+      "swap": false,
+      "sign_pitch": -1,
+      "sign_yaw": -1,
+      "name": "pitch=-a, yaw=-b",
+      "mean_err_deg": 20.405875588592288
+    },
+    {
+      "swap": false,
+      "sign_pitch": 1,
+      "sign_yaw": -1,
+      "name": "pitch=+a, yaw=-b",
+      "mean_err_deg": 21.39776338565162
+    },
+    {
+      "swap": false,
+      "sign_pitch": -1,
+      "sign_yaw": 1,
+      "name": "pitch=-a, yaw=+b",
+      "mean_err_deg": 22.00685453417532
+    },
+    {
+      "swap": true,
+      "sign_pitch": -1,
+      "sign_yaw": 1,
+      "name": "pitch=-b, yaw=+a",
+      "mean_err_deg": 23.05476676271083
+    },
+    {
+      "swap": true,
+      "sign_pitch": -1,
+      "sign_yaw": -1,
+      "name": "pitch=-b, yaw=-a",
+      "mean_err_deg": 29.72073560853422
+    }
+  ],
+  "mean_err_all_images_deg": 7.962092185246161,
+  "note": "raw a = first model output (upstream calls it pitch, but it is the fc_yaw_gaze head); raw b = second output. Discrete convention fix, not a fit."
+}

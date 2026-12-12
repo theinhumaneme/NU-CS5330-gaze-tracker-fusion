@@ -1,10 +1,12 @@
 """Regenerate every result from the cached feature table.
 
-    python -m src.evaluate [--features outputs/features.parquet] [--results results/] [--quick]
+    python -m src.evaluate [--features outputs/features.parquet] [--results results/] [--quick] [--refresh]
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import time
 from pathlib import Path
 
@@ -59,10 +61,46 @@ def save_df(df, path):
         df.to_csv(Path(path).with_suffix(".csv"), index=False)
 
 
-def get_predictions(feat, res, quick):
+def fingerprint(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def meta_path(cache):
+    return cache.with_name(cache.name + ".meta.json")
+
+
+def write_meta(cache, features_path):
+    meta_path(cache).write_text(json.dumps(
+        {"features_sha256": fingerprint(features_path), "features_path": str(features_path)}, indent=2))
+
+
+def cache_status(cache, features_path, refresh=False):
+    """'reuse' (fingerprint matches), 'legacy' (no sidecar: reuse with a warning) or 'recompute'."""
+    if not cache.exists():
+        return "recompute"
+    if refresh:
+        print(f"--refresh: ignoring {cache}")
+        return "recompute"
+    mp = meta_path(cache)
+    if not mp.exists():
+        print(f"WARNING: {cache} has no features fingerprint and is being reused; if the features changed, "
+              f"rerun with --refresh or delete {cache}")
+        return "legacy"
+    if json.loads(mp.read_text()).get("features_sha256") != fingerprint(features_path):
+        print(f"features changed; recomputing {cache}")
+        return "recompute"
+    return "reuse"
+
+
+def get_predictions(feat, res, quick, features_path, refresh=False):
     cache = res / ("predictions_quick.parquet" if quick else "predictions.parquet")
+    status = cache_status(cache, features_path, refresh)
     have = pd.DataFrame()
-    if cache.exists():
+    if status != "recompute":
         have = pd.read_parquet(cache)
     cfg = {"max_epochs": 15, "patience": 4} if quick else {}
     todo = [m for m in model_specs(quick) if have.empty or m not in set(have["model"])]
@@ -75,6 +113,8 @@ def get_predictions(feat, res, quick):
         parts.append(p)
         print(f"{m:22s} mean err {p['err'].mean():6.2f} deg  ({time.time() - t0:.0f}s)", flush=True)
         save_df(pd.concat(parts, ignore_index=True), cache)
+        if status != "legacy":
+            write_meta(cache, features_path)
     pred = pd.concat(parts, ignore_index=True)
     return pred[pred["model"].isin(model_specs(quick))]
 
@@ -191,10 +231,11 @@ def make_figures(res, pred, feat, pp, sub):
     plt.close(fig)
 
 
-def seed_robustness(feat, res, seeds=(0, 100, 200, 300, 400)):
+def seed_robustness(feat, res, features_path, refresh=False, seeds=(0, 100, 200, 300, 400)):
     """Re-run the MLP models (M1, M2) with several seeds; cached in seed_robustness.csv."""
     out = res / "seed_robustness.csv"
-    if out.exists():
+    status = cache_status(out, features_path, refresh)
+    if status != "recompute":
         return pd.read_csv(out)
     from src.fusion import run_lopo
     rows = []
@@ -205,20 +246,22 @@ def seed_robustness(feat, res, seeds=(0, 100, 200, 300, 400)):
             print(f"  seed check {kind} seed {s}: {pp.mean():.3f} deg", flush=True)
     df = pd.DataFrame(rows)
     df.to_csv(out, index=False)
+    write_meta(out, features_path)
     return df
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--features", default="outputs/features.parquet")
-    ap.add_argument("--results", default="results/")
+    ap.add_argument("--results", default=None, help="default: results/ (results_quick/ with --quick)")
     ap.add_argument("--quick", action="store_true", help="few epochs, no ablations")
+    ap.add_argument("--refresh", action="store_true", help="ignore cached predictions and recompute")
     a = ap.parse_args()
     t0 = time.time()
-    res = Path(a.results)
+    res = Path(a.results or ("results_quick/" if a.quick else "results/"))
     res.mkdir(parents=True, exist_ok=True)
     feat = load(a.features)
-    pred = get_predictions(feat, res, a.quick)
+    pred = get_predictions(feat, res, a.quick, a.features, a.refresh)
 
     pp = pred.groupby(["participant", "model"])["err"].mean().unstack("model")
     pp = pp[[m for m in model_specs(a.quick)]]
@@ -239,7 +282,7 @@ def main():
             res / "ablation_cues.csv", index=False)
         ablation(sub, "M2", [f"M2-no_{g}" for g in GATE_SIGNALS], overall).to_csv(
             res / "ablation_gate.csv", index=False)
-        sr = seed_robustness(feat, res)
+        sr = seed_robustness(feat, res, a.features, a.refresh)
         print(sr.groupby("model")["mean_err"].agg(["mean", "std", "min", "max"]).round(3))
     make_figures(res, pred_all, feat, pp, sub)
 

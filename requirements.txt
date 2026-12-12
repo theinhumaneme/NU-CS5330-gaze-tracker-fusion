@@ -6,3 +6,11 @@ h5py
 pandas
 scipy
 matplotlib
+
+# baseline, fusion and evaluation (src.baseline_l2cs, src.fusion, src.evaluate, src.demo_*)
+torch
+torchvision
+scikit-learn
+pyarrow
+tqdm
+pillow

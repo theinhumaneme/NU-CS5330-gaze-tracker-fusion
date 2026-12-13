@@ -1,0 +1,7 @@
+filename,gaze_pitch,gaze_yaw,condition
+p07_1986.jpg,-1.8,-18.91,typical
+p07_1410.jpg,-16.71,5.83,typical
+p07_0278.jpg,-13.37,-15.58,large head rotation
+p07_2936.jpg,-14.79,3.18,large head rotation
+p07_1932.jpg,-11.68,-12.94,low eye openness
+p07_0349.jpg,-25.29,-5.72,low eye openness

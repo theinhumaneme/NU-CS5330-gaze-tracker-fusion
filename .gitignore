@@ -6,8 +6,10 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .venv/
-models/
+models/*
+!models/demo/
 outputs/checks/
 outputs/features.parquet
 outputs/demo/
 results_quick/
+demo/output/

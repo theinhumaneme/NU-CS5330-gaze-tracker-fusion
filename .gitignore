@@ -9,3 +9,5 @@ __pycache__/
 models/
 outputs/checks/
 outputs/features.parquet
+outputs/demo/
+results_quick/

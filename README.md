@@ -136,3 +136,10 @@ python -m src.demo_train --features outputs/features.parquet --val p07
 | `src/demo_train.py`, `src/demo_models.py` | train, save and load the demo models |
 | `demo.py`, `src/demo_webcam.py` | image and webcam demos |
 | `src/make_synthetic.py` | fake inputs for testing the harness only, never used for results |
+
+## License
+
+The original project code is licensed under [Apache 2.0](LICENSE).
+Third-party code, datasets, demo images, and pretrained weights retain their own terms:
+the L2CS-Net code is MIT, the Gaze360-trained weights are for non-commercial research use,
+and MPIIFaceGaze (including the demo images) is CC BY-NC-SA 4.0.

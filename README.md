@@ -42,7 +42,8 @@ Keys: `1`-`5` toggle a model, `a` all on, `s` smoothing, `m` mirror, `c` crop in
 On macOS, allow camera access for your terminal in System Settings > Privacy & Security.
 
 Both demos use `weights/L2CSNet_gaze360.pkl` if it exists. Otherwise they download the
-Gaze360 weights from Hugging Face (`py-feat/l2cs`, 96 MB) and cache them as
+Gaze360 weights from Hugging Face (`py-feat/l2cs`, 96 MB,
+<https://huggingface.co/py-feat/l2cs/resolve/main/l2cs_gaze360_resnet50.safetensors>) and cache them as
 `weights/l2cs_gaze360_resnet50.pth`. Use `--weights` to point to your own copy. The MediaPipe
 FaceLandmarker model downloads to `models/` on first use.
 

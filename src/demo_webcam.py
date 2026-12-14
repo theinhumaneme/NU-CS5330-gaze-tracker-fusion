@@ -29,7 +29,7 @@ import numpy as np
 
 from src.baseline_l2cs import MEAN, STD, build_model, decode, load_weights
 from src.demo_models import NAMES, DemoModels
-from src.extract_cues import compute_cues, detect, make_landmarker
+from src.extract_cues import compute_cues, detect, ensure_model, make_landmarker
 from src.utils import pitchyaw_to_vector
 
 # outer eye corners of the subject's right and left eye (image left / right)
@@ -95,7 +95,7 @@ class GazePipeline:
         self.device = pick_device(device)
         self.net = load_weights(build_model(), weights, self.device).to(self.device).eval()
         self.dm = DemoModels.load(models_dir)
-        self.lm = make_landmarker(Path(landmarker_path))
+        self.lm = make_landmarker(ensure_model(Path(landmarker_path)))
         self.mean = torch.tensor(MEAN, dtype=torch.float32, device=self.device).view(1, 3, 1, 1)
         self.std = torch.tensor(STD, dtype=torch.float32, device=self.device).view(1, 3, 1, 1)
 

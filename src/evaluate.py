@@ -201,31 +201,35 @@ def make_figures(res, pred, feat, pp, sub):
                 res / "gate_vs_head_rot.png", "Condition-aware fusion: gate vs head rotation")
     binned_plot(m2["ear_min"].to_numpy(), m2["gate_w"].to_numpy(), "min eye aspect ratio (EAR)",
                 res / "gate_vs_ear_min.png", "Condition-aware fusion: gate vs eye openness")
-    ms = [m for m in ["B0", "B1", "M1", "M2"] if m in pp.columns]
+    ms = [m for m in ["B0", "B1", "M1_ridge", "M1", "M2"] if m in pp.columns]
+    colors = {"B0": "tab:blue", "B1": "tab:orange", "M1_ridge": "tab:olive", "M1": "tab:green", "M2": "tab:red"}
     fig, ax = plt.subplots(figsize=(11, 4))
     wd = 0.8 / len(ms)
     x = np.arange(len(pp))
     for j, m in enumerate(ms):
-        ax.bar(x + j * wd - 0.4 + wd / 2, pp[m].values, wd, label=pretty(m))
+        ax.bar(x + j * wd - 0.4 + wd / 2, pp[m].values, wd, label=pretty(m), color=colors[m])
     ax.set_xticks(x)
-    ax.set_xticklabels(pp.index, rotation=45)
+    ax.set_xticklabels(pp.index)
     ax.set_xlabel("held-out participant")
     ax.set_ylabel("mean angular error (deg)")
-    ax.legend(ncol=4, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
+    ax.legend(ncol=len(ms), fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
     fig.tight_layout()
     fig.savefig(res / "per_participant_bars.png", dpi=150)
     plt.close(fig)
+    # same order and names as the subset table in the report
+    order = [("large_head", "Large head pose"), ("large_head_rot", "Large head rotation"),
+             ("low_ear", "Low EAR"), ("low_ear_pp", "Low EAR (pp)")]
+    order = [(k, label) for k, label in order if k in SUBSETS]
     fig, ax = plt.subplots(figsize=(9, 4))
-    cats = [(s, "in") for s in SUBSETS] + [("all", "")]
     for j, m in enumerate(ms):
         s = sub[sub.model == m].set_index("subset")
-        vals = [s.loc[k, "err_in"] for k in SUBSETS]
-        ax.bar(np.arange(len(SUBSETS)) + j * wd - 0.4 + wd / 2, vals, wd, label=pretty(m))
-    ax.set_xticks(np.arange(len(SUBSETS)))
-    ax.set_xticklabels([f"{s}\n(n={int(sub[sub.subset == s]['n_in'].iloc[0])})" for s in SUBSETS])
-    ax.set_xlabel("hard subset")
+        vals = [s.loc[k, "err_in"] for k, _ in order]
+        ax.bar(np.arange(len(order)) + j * wd - 0.4 + wd / 2, vals, wd, label=pretty(m), color=colors[m])
+    ax.set_xticks(np.arange(len(order)))
+    ax.set_xticklabels([f"{label}\n(n={int(sub[sub.subset == k]['n_in'].iloc[0])})" for k, label in order])
+    ax.set_xlabel("difficult-condition subset")
     ax.set_ylabel("mean angular error (deg)")
-    ax.legend(ncol=4, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
+    ax.legend(ncol=3, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
     fig.tight_layout()
     fig.savefig(res / "subset_bars.png", dpi=150)
     plt.close(fig)
